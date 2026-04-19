@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PromptGEN — cinematic noir + warm gold design system. All colors HSL. */
+
+@layer base {
+  :root {
+    --background: 30 10% 6%;
+    --foreground: 40 30% 94%;
+
+    --card: 30 10% 9%;
+    --card-foreground: 40 30% 94%;
+
+    --popover: 30 10% 9%;
+    --popover-foreground: 40 30% 94%;
+
+    --primary: 38 70% 60%;
+    --primary-foreground: 30 15% 8%;
+
+    --secondary: 30 8% 14%;
+    --secondary-foreground: 40 25% 90%;
+
+    --muted: 30 8% 14%;
+    --muted-foreground: 35 12% 62%;
+
+    --accent: 38 70% 60%;
+    --accent-foreground: 30 15% 8%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 40 30% 94%;
+
+    --border: 30 8% 16%;
+    --input: 30 8% 16%;
+    --ring: 38 70% 60%;
+
+    --radius: 0.875rem;
+
+    /* Brand tokens */
+    --gold: 38 75% 62%;
+    --gold-soft: 42 80% 78%;
+    --gold-deep: 32 65% 42%;
+    --ink: 30 12% 5%;
+
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold-soft)), hsl(var(--gold)) 45%, hsl(var(--gold-deep)));
+    --gradient-hero: radial-gradient(1200px 600px at 20% -10%, hsl(38 70% 25% / 0.35), transparent 60%),
+                     radial-gradient(900px 500px at 100% 10%, hsl(20 60% 25% / 0.25), transparent 65%),
+                     linear-gradient(180deg, hsl(30 10% 7%), hsl(30 12% 5%));
+    --gradient-card: linear-gradient(160deg, hsl(30 10% 11% / 0.9), hsl(30 12% 7% / 0.9));
+
+    --shadow-gold: 0 20px 60px -20px hsl(var(--gold) / 0.45);
+    --shadow-deep: 0 30px 80px -30px hsl(0 0% 0% / 0.7);
+    --shadow-glow: 0 0 0 1px hsl(var(--gold) / 0.25), 0 10px 40px -10px hsl(var(--gold) / 0.35);
+
+    --sidebar-background: 30 10% 7%;
+    --sidebar-foreground: 40 25% 90%;
+    --sidebar-primary: 38 70% 60%;
+    --sidebar-primary-foreground: 30 15% 8%;
+    --sidebar-accent: 30 8% 14%;
+    --sidebar-accent-foreground: 40 25% 90%;
+    --sidebar-border: 30 8% 16%;
+    --sidebar-ring: 38 70% 60%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background: var(--gradient-hero);
+    background-attachment: fixed;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection { background: hsl(var(--gold) / 0.35); color: hsl(var(--foreground)); }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gradient-gold { background: var(--gradient-gold); }
+  .bg-gradient-card { background: var(--gradient-card); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-deep { box-shadow: var(--shadow-deep); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .grain::before {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(hsl(40 30% 94% / 0.04) 1px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: overlay;
+    border-radius: inherit;
+  }
+}
+
+@layer components {
+  .font-display { font-family: 'Instrument Serif', 'Cormorant Garamond', ui-serif, Georgia, serif; letter-spacing: -0.01em; }
+  .font-mono-ui { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+}
